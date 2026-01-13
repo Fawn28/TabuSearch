@@ -84,7 +84,15 @@ fn tabu_search(dist: &Vec<Vec<i32>>, max_iter: usize, tabu_tenure: usize) -> Vec
 }
 
 fn main() {
-    let dist = vec![
+    let max_iter = 25;
+    let tenure = 5;
+    let dist1 = vec![
+        vec![0, 2, 9, 10],
+        vec![2, 0, 6, 4],
+        vec![9, 6, 0, 3],
+        vec![10, 4, 3, 0]
+    ];
+    let dist2 = vec![
         vec![0, 2, 9, 10, 7, 3, 8, 6, 4, 5],
         vec![2, 0, 8, 9, 6, 4, 7, 5, 3, 6],
         vec![9, 8, 0, 7, 5, 6, 4, 3, 2, 8],
@@ -96,8 +104,9 @@ fn main() {
         vec![4, 3, 2, 6, 5, 6, 9, 3, 0, 8],
         vec![5, 6, 8, 7, 6, 2, 4, 7, 8, 0],
     ];
-    let best = tabu_search(&dist,50, 10);
-    let cost = tour_cost(&best,&dist);
+
+    let best = tabu_search(&dist2,max_iter,tenure);
+    let cost = tour_cost(&best,&dist2);
 
     println!("Best tour: {:?}",best);
     println!("Cost: {}", cost);
